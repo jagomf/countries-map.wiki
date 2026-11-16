@@ -6,7 +6,7 @@ The `chartReady` event is fired when a chart is completely loaded.
 
 Bind the `chartReady` event in the `countries-map` component like this:
 ```html
-<countries-map [data]="mapData" (chartReady)="ready()"></countries-map>
+<countries-map [data]="mapData" (chartReady)="ready()"/>
 ```
 
 Your `ready()` function receives no parameters. You can use it like:
@@ -22,7 +22,7 @@ The `chartError` event is fired if there are some errors with a chart.
 
 Bind the `chartError` event in the `countries-map` component, like this:
 ```html
-<countries-map [data]="mapData" (chartError)="error($event)"></countries-map>
+<countries-map [data]="mapData" (chartError)="error($event)"/>
 ```
 
 Your `error()` function is passed an event which interface looks like this:
@@ -30,8 +30,7 @@ Your `error()` function is passed an event which interface looks like this:
 interface ChartErrorEvent {
   id: string | CharErrorCode;
   message: string;
-  detailedMessage: string;
-  options: Object;
+  detailedMessage?: string;
 }
 ```
 
@@ -50,15 +49,13 @@ public error(event: ChartErrorEvent) {
 }
 ```
 
-See more details about [returned values for error event][google-charts-error-event].
-
 ### chartSelect
 
 The `chartSelect` event is fired when a chart is selected/clicked.
 
 Bind the `chartSelect` event in the `countries-map` component, like this:
 ```html
-<countries-map [data]="mapData" (chartSelect)="select($event)"></countries-map>
+<countries-map [data]="mapData" (chartSelect)="select($event)"/>
 ```
 
 Your `select()` function is passed an event whose interface looks like this:
@@ -67,6 +64,7 @@ interface ChartSelectEvent {
   selected: boolean;
   value: number | null;
   country: string;
+  extra?: CountryExtraData;
 }
 ```
 
